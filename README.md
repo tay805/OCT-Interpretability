@@ -42,13 +42,15 @@ Stability is the SSIM between the maps of the clean and the noisy scan on 968 te
 |---|---|---|---|---|---|---|
 | Standard Grad-CAM | Standard | 0.911 | 0.837 | 0.732 | 0.356 | 0.716 |
 | Grad-CAM++ | Grad-CAM++ | 0.958 | 0.921 | 0.880 | 0.365 | 0.729 |
-| Three-layer, confidence retention | Submitted method | 0.627 | 0.519 | 0.430 | **0.347** | 0.630 |
+| Three-layer, unsmoothed | Submitted method | 0.627 | 0.519 | 0.430 | **0.347** | 0.630 |
 | Three-layer, smoothed | Earlier revision | 0.983 | 0.956 | 0.882 | 0.369 | 0.722 |
 | Smoothed Grad-CAM | Smoothed Grad-CAM | 0.974 | 0.935 | 0.824 | 0.363 | 0.709 |
 | Smoothed LayerCAM, one layer | Smoothed LayerCAM | 0.990 | 0.976 | 0.931 | 0.363 | 0.727 |
 | Fusion without smoothing | Fusion, no smoothing | 0.971 | 0.946 | 0.915 | 0.360 | **0.734** |
 | **Deep-layer fusion** | Proposed | **0.994** | **0.986** | **0.956** | 0.355 | 0.733 |
 | Random map | Random | | | | 0.539 | 0.535 |
+
+Both three-layer methods fuse the last blocks of conv3, conv4 and conv5 with confidence-retention weights.
 
 Compared with standard Grad-CAM, the deep-layer fusion is more stable at every noise level and has higher insertion. Overall deletion shows no clear difference.
 
